@@ -143,3 +143,17 @@ DP-2026-Grupo1-Calculadora/
 
 <img width="938" height="475" alt="image" src="https://github.com/user-attachments/assets/52ee3762-d45c-4988-bed9-e8d63eb60da9" />
 
+## Recomendaciones
+
+- Mantener una estructura modular y organizada del código para facilitar su comprensión y mantenimiento.
+- Aplicar correctamente los patrones de diseño Factory Method y Adapter para reducir el acoplamiento y permitir una mejor integración de las operaciones.
+- Realizar pruebas para cada operación matemática, incluyendo casos especiales como la división entre cero y la raíz cuadrada de números negativos.
+- Continuar aplicando los principios SOLID para facilitar futuras modificaciones y la incorporación de nuevas funcionalidades.
+- Mantener actualizada la documentación del proyecto, incluyendo el diagrama UML y las instrucciones de ejecución.
+- Utilizar Git y GitHub para registrar los avances, controlar las versiones y facilitar el trabajo colaborativo.
+
+  ## Conclusión
+
+El desarrollo de la calculadora modular extensible permitió aplicar los conceptos de programación orientada a objetos y patrones de diseño en una solución práctica. Mediante Factory Method se organizó la creación de las operaciones matemáticas, mientras que Adapter permitió integrar operaciones unarias con una interfaz diseñada para operaciones de dos parámetros. Asimismo, el proyecto permitió comprender la importancia de los principios SOLID, la reutilización de código y la separación de responsabilidades para construir un software más organizado y fácil de mantener.
+
+En conclusión, se logró desarrollar una calculadora con una estructura modular que facilita su mantenimiento y permite incorporar nuevas operaciones en el futuro. Además, el trabajo en equipo y el uso de GitHub fortalecieron nuestras habilidades de desarrollo colaborativo.
