@@ -62,8 +62,7 @@ double resultado = calc.calcular(op, a, b);
 
 ## Diagrama de Clases Final (UML)
 
-![Diagrama de Clases UML](docs/diagrama-clases.png)
-
+<img width="1860" height="1080" alt="diagrama-clases" src="https://github.com/user-attachments/assets/1806ac6e-3a19-451f-88d7-396a19274382" />
 ---
 
 ## Estructura del Repositorio
