@@ -154,6 +154,8 @@ DP-2026-Grupo1-Calculadora/
 
   ## Conclusión
 
-El desarrollo de la calculadora modular extensible permitió aplicar los conceptos de programación orientada a objetos y patrones de diseño en una solución práctica. Mediante Factory Method se organizó la creación de las operaciones matemáticas, mientras que Adapter permitió integrar operaciones unarias con una interfaz diseñada para operaciones de dos parámetros. Asimismo, el proyecto permitió comprender la importancia de los principios SOLID, la reutilización de código y la separación de responsabilidades para construir un software más organizado y fácil de mantener.
+El desarrollo de la calculadora modular extensible permitió aplicar los conceptos de programación orientada a objetos y patrones de diseño en una solución práctica. Mediante Factory Method se organizó la creación de las operaciones matemáticas, mientras que Adapter permitió integrar operaciones unarias con una interfaz diseñada para operaciones de dos parámetros. 
+
+Asimismo, el proyecto permitió comprender la importancia de los principios SOLID, la reutilización de código y la separación de responsabilidades para construir un software más organizado y fácil de mantener.
 
 En conclusión, se logró desarrollar una calculadora con una estructura modular que facilita su mantenimiento y permite incorporar nuevas operaciones en el futuro. Además, el trabajo en equipo y el uso de GitHub fortalecieron nuestras habilidades de desarrollo colaborativo.
