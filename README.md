@@ -8,7 +8,7 @@ Proyecto Final del curso **Diseño de Patrones (100000SI47)** — Universidad Te
 | :--- | :--- | :--- | :--- |
 | Mendoza Prado, James Lowys | U23316325 | LowysMP | Arquitectura y Modelo SOLID |
 | Santiago Lequernaqué Infante | U23323689 | santiagolq | Desarrollo Factory Method |
-| Mogollon Moran Reyner Alonso | U24306796 | reynermogollonmoran117-ops! | Desarrollo Patrón Adapter |
+| Mogollon Moran Reyner Alonso | U24306796 | reynermogollonmoran117-ops | Desarrollo Patrón Adapter |
 | Vilela Aguilera Xavier Steve | U24267585 | Vilelaaguilera-beep | Documentación UML y Pruebas |
 
 ---
@@ -29,21 +29,117 @@ Este sistema resuelve el problema separando responsabilidades mediante principio
 | **Adapter** | Estructural | Permite adaptar la interfaz incompatible `OperacionUnNumero` (1 operando, como `RaizCuadrada`) al contrato `Operacion` (2 operandos). | `Operacion` *(Target)*, `OperacionUnNumero` / `RaizCuadrada` *(Adaptee)*, `AdaptadorOperacionUnaria` *(Adapter)* |
 
 ### Ficha Técnica de los Patrones
+
 1. **Factory Method (Creacional):**
-   * **Ventajas:** Elimina el acoplamiento entre el cliente (`Main`) y las clases concretas; facilita agregar nuevas operaciones (ej. `Potencia`) creando una clase y registrándola en la fábrica.
-   * **Desventajas:** Incrementa ligeramente la cantidad de clases del proyecto.
+   * **Ventajas:** Elimina el acoplamiento entre el cliente (`Main`) y las clases concretas; facilita agregar nuevas operaciones (ej. `Potencia`) creando una clase y registrándola en la fábrica sin modificar `Calculadora`.
+   * **Desventajas:** Incrementa ligeramente la cantidad de clases del proyecto por cada operación agregada.
 2. **Adapter (Estructural):**
-   * **Ventajas:** Permite reutilizar operaciones unarias existentes (`RaizCuadrada`) sin modificar su interfaz ni duplicar métodos de ejecución en `Calculadora`.
+   * **Ventajas:** Permite reutilizar operaciones unarias existentes (`RaizCuadrada`) sin modificar su interfaz (`OperacionUnNumero`) ni duplicar métodos de ejecución en `Calculadora`, cumpliendo ISP y OCP.
    * **Desventajas:** Añade una capa intermedia de delegación por cada familia incompatible adaptada.
 
 ### Comparación Antes vs. Después de los Patrones
-* **Sin Patrones:** `Main` contenía múltiples `case` con `new Suma()`, `new Resta()`, etc., y `Calculadora` necesitaba dos métodos separados (`calcular` para 2 números y `calcularUnNumero` para 1 número).
-* **Con Factory Method + Adapter:** `Main` solo solicita `OperacionFactory.crearOperacion(opcion)` y `Calculadora` ejecuta cualquier operación mediante un único método polimórfico `calcular(Operacion op, double a, double b)`.
+
+**Antes (sin patrones — acoplamiento en `Main` y firmas incompatibles):**
+
+```java
+if (opcion == 1) {
+    Suma s = new Suma();
+    resultado = s.calcular(a, b);
+} else if (opcion == 5) {
+    RaizCuadrada r = new RaizCuadrada();
+    resultado = r.calcularUnNumero(a); // Firma distinta de 1 operando
+}
+```
+
+**Después (con Factory Method + Adapter — desacoplado y polimórfico):**
+
+```java
+Operacion op = OperacionFactory.crearOperacion(opcion);
+double resultado = calc.calcular(op, a, b);
+```
 
 ---
 
-## Diagrama de Clases UML
+## Diagrama de Clases Final (UML)
 
-Archivo: diagrama-clases.png
+<img width="1860" height="1080" alt="diagrama-clases" src="https://github.com/user-attachments/assets/1806ac6e-3a19-451f-88d7-396a19274382" />
+---
+
+## Estructura del Repositorio
+
+```text
+DP-2026-Grupo1-Calculadora/
+├── README.md
+├── .gitignore
+├── docs/
+│   ├── diagrama-clases.png
+│   ├── presentacion.pdf
+│   ├── cap1-menu.png
+│   ├── cap2-factory.png
+│   ├── cap3-adapter.png
+│   └── cap4-historial.png
+└── src/
+    ├── modelo/
+    │   ├── Calculadora.java
+    │   ├── Historial.java
+    │   └── HistorialLista.java
+    ├── patrones/
+    │   ├── factory/
+    │   │   ├── Operacion.java
+    │   │   ├── Suma.java
+    │   │   ├── Resta.java
+    │   │   ├── Multiplicacion.java
+    │   │   ├── Division.java
+    │   │   └── OperacionFactory.java
+    │   └── adapter/
+    │       ├── OperacionUnNumero.java
+    │       ├── RaizCuadrada.java
+    │       └── AdaptadorOperacionUnaria.java
+    └── Main.java
+```
 
 ---
+
+## Instrucciones para Compilar y Ejecutar
+
+### Requisitos previos
+
+* **Java Development Kit (JDK) 17** o superior.
+* Terminal o consola (CMD, PowerShell, Bash o terminal integrada del IDE).
+
+### Pasos desde la raíz del repositorio
+
+1. **Compilar todos los paquetes:**
+
+   ```bash
+   javac -d bin src/modelo/*.java src/patrones/factory/*.java src/patrones/adapter/*.java src/Main.java
+   ```
+2. **Ejecutar la aplicación:**
+
+   ```bash
+   java -cp bin Main
+   ```
+
+---
+
+## Capturas de Funcionamiento
+
+### 1. Menú Principal (Interfaz de Consola)
+
+<img width="863" height="435" alt="image" src="https://github.com/user-attachments/assets/633d66da-6f0f-4ac6-bec6-1f71cea1b828" />
+
+
+### 2. Aplicación del Patrón Factory Method (Operaciones Binarias)
+
+<img width="680" height="731" alt="image" src="https://github.com/user-attachments/assets/0eccd9a2-3fc0-41fd-befa-6d4dc19bfad6" />
+
+
+### 3. Aplicación del Patrón Adapter (Operación Unaria — Raíz Cuadrada)
+
+<img width="939" height="523" alt="image" src="https://github.com/user-attachments/assets/e4198887-7f4c-4ecc-b34a-134f49cd61f2" />
+
+
+### 4. Consulta de Historial Desacoplado
+
+<img width="938" height="475" alt="image" src="https://github.com/user-attachments/assets/52ee3762-d45c-4988-bed9-e8d63eb60da9" />
+
