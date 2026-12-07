@@ -126,16 +126,20 @@ DP-2026-Grupo1-Calculadora/
 
 ### 1. Menú Principal (Interfaz de Consola)
 
-![Menú Principal](docs/cap1-menu.png)
+<img width="863" height="435" alt="image" src="https://github.com/user-attachments/assets/633d66da-6f0f-4ac6-bec6-1f71cea1b828" />
+
 
 ### 2. Aplicación del Patrón Factory Method (Operaciones Binarias)
 
-![Patrón Factory Method](docs/cap2-factory.png)
+<img width="680" height="731" alt="image" src="https://github.com/user-attachments/assets/0eccd9a2-3fc0-41fd-befa-6d4dc19bfad6" />
+
 
 ### 3. Aplicación del Patrón Adapter (Operación Unaria — Raíz Cuadrada)
 
-![Patrón Adapter](docs/cap3-adapter.png)
+<img width="939" height="523" alt="image" src="https://github.com/user-attachments/assets/e4198887-7f4c-4ecc-b34a-134f49cd61f2" />
+
 
 ### 4. Consulta de Historial Desacoplado
 
-![Historial de Operaciones](docs/cap4-historial.png)
+<img width="938" height="475" alt="image" src="https://github.com/user-attachments/assets/52ee3762-d45c-4988-bed9-e8d63eb60da9" />
+
